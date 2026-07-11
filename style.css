@@ -1,0 +1,261 @@
+:root{
+  --bg: #eef0e9;
+  --card: #ffffff;
+  --ink: #1f2a24;
+  --muted: #6b7a70;
+  --line: #dde2d8;
+  --accent: #3a6351;
+  --accent-light: #e4efe8;
+  --danger: #b3452f;
+  --radius: 10px;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  margin:0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding: 48px 16px;
+}
+
+.wrap{
+  width: 100%;
+  max-width: 520px;
+}
+
+header{
+  margin-bottom: 22px;
+}
+
+header h1{
+  font-size: 26px;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.02em;
+}
+
+header p{
+  margin:0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.card{
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: 0 8px 24px rgba(31, 42, 36, 0.06);
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover{
+  box-shadow: 0 10px 28px rgba(31, 42, 36, 0.09);
+}
+
+/* --- add task row --- */
+#addForm{
+  display:flex;
+  gap:8px;
+  margin-bottom: 16px;
+}
+
+#taskInput{
+  flex:1;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 14.5px;
+  outline: none;
+  background: #fbfcfa;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+#taskInput:focus{
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+#addForm button{
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0 18px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+#addForm button:hover{ background: #2f5142; }
+#addForm button:active{ transform: scale(0.96); }
+
+/* --- filters + counter --- */
+.toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap:10px;
+}
+
+.filters{
+  display:flex;
+  gap:6px;
+  background: var(--accent-light);
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.filters button{
+  border:none;
+  background: transparent;
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.filters button.active{
+  background: var(--card);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+#counter{
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* --- list --- */
+#list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  border-top: 1px solid var(--line);
+}
+
+#list li{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding: 11px 2px;
+  border-bottom: 1px solid var(--line);
+  animation: slideIn 0.2s ease;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+#list li:hover{
+  background: #fafbf8;
+}
+
+#list li.removing{
+  opacity: 0;
+  transform: translateX(6px);
+}
+
+@keyframes slideIn{
+  from{ opacity: 0; transform: translateY(-4px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+#list li .check{
+  width:19px;
+  height:19px;
+  border-radius:50%;
+  border: 2px solid var(--accent);
+  flex-shrink:0;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+#list li .check:hover{
+  transform: scale(1.1);
+  background: var(--accent-light);
+}
+
+#list li.done .check{
+  background: var(--accent);
+}
+
+#list li.done .check::after{
+  content:"✓";
+  color:#fff;
+  font-size: 11px;
+}
+
+.task-text{
+  flex:1;
+  font-size: 14.5px;
+  word-break: break-word;
+  cursor: text;
+  transition: color 0.15s ease;
+}
+
+#list li.done .task-text{
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.task-text[contenteditable="true"]{
+  outline: 1px dashed var(--accent);
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.del-btn{
+  background:none;
+  border:none;
+  color: var(--muted);
+  cursor:pointer;
+  font-size: 16px;
+  line-height:1;
+  padding: 4px;
+  border-radius: 4px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.del-btn:hover{
+  color: var(--danger);
+  background: #f7e9e5;
+}
+
+.empty-msg{
+  text-align:center;
+  color: var(--muted);
+  font-size: 13.5px;
+  padding: 30px 0;
+}
+
+footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+#clearDone{
+  background:none;
+  border:none;
+  color: var(--muted);
+  font-size: 12.5px;
+  cursor:pointer;
+}
+
+#clearDone:hover{ color: var(--danger); }
